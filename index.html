@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BlueLine Auto Care | Reliable Auto Repair</title>
+  <meta name="description" content="BlueLine Auto Care is a mechanic shop website demo built for small businesses." />
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --bg-soft: #e9eef7;
+      --card: #ffffff;
+      --text: #122033;
+      --muted: #61718a;
+      --line: #dbe3f0;
+      --navy: #163356;
+      --blue: #2878ff;
+      --blue-soft: #5c97ff;
+      --orange: #ff8b38;
+      --shadow: 0 18px 48px rgba(12, 28, 53, 0.12);
+      --radius: 22px;
+      --radius-sm: 16px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, #f5f8fc 0%, #eef3fa 100%);
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    .container {
+      width: min(calc(100% - 2rem), var(--max));
+      margin: 0 auto;
+    }
+
+    .section { padding: 84px 0; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--navy);
+      background: #eaf2ff;
+      border: 1px solid #cfe0ff;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--orange);
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      font-size: clamp(3rem, 6.2vw, 5.2rem);
+      line-height: 0.95;
+      letter-spacing: -0.05em;
+      margin: 1rem 0 1.2rem;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      margin-bottom: 1rem;
+    }
+
+    h3 { font-size: 1.2rem; margin-bottom: 0.6rem; }
+
+    .lead {
+      color: var(--muted);
+      font-size: 1.06rem;
+      max-width: 700px;
+    }
+
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(245, 248, 252, 0.86);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(22, 51, 86, 0.08);
+    }
+
+    nav {
+      min-height: 78px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--navy);
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--navy), #244d80);
+      color: #fff;
+      box-shadow: var(--shadow);
+      font-size: 0.95rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.2rem;
+      color: var(--muted);
+      font-size: 0.97rem;
+    }
+
+    .nav-links a:hover { color: var(--navy); }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      padding: 0.95rem 1.2rem;
+      border-radius: 14px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .button:hover { transform: translateY(-2px); }
+
+    .button-primary {
+      background: linear-gradient(135deg, var(--blue), var(--blue-soft));
+      color: #fff;
+      box-shadow: 0 16px 32px rgba(40, 120, 255, 0.22);
+    }
+
+    .button-secondary {
+      background: #fff;
+      color: var(--navy);
+      border-color: var(--line);
+    }
+
+    .hero {
+      padding: 42px 0 30px;
+    }
+
+    .hero-shell {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #eaf2ff 0%, #f9fbff 55%, #eef4fd 100%);
+      border: 1px solid #d9e4f4;
+      border-radius: 34px;
+      padding: 1.35rem;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-shell::before {
+      content: "";
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(40,120,255,0.12), transparent 70%);
+      top: -80px;
+      right: -40px;
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 1.35rem;
+      align-items: stretch;
+    }
+
+    .hero-copy {
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero-copy p { color: var(--muted); font-size: 1.08rem; max-width: 620px; }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin: 1.8rem 0 1.2rem;
+    }
+
+    .hero-badges {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+    }
+
+    .badge {
+      padding: 0.7rem 0.95rem;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid #d9e4f4;
+      color: var(--muted);
+      font-size: 0.92rem;
+      box-shadow: 0 10px 24px rgba(20, 43, 72, 0.05);
+    }
+
+    .hero-side {
+      display: grid;
+      gap: 1rem;
+      grid-template-rows: minmax(360px, 1.35fr) auto;
+    }
+
+    .photo-card,
+    .quick-card {
+      padding: 1.25rem;
+      display: grid;
+      gap: 0.95rem;
+      align-content: start;
+      min-height: 250px;
+    }
+
+    .quick-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .quick-pill {
+      padding: 0.45rem 0.8rem;
+      border-radius: 999px;
+      background: #eef4ff;
+      color: var(--navy);
+      border: 1px solid #d2e0fb;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .mini {
+      padding: 0.95rem;
+      border-radius: 18px;
+      background: #f7faff;
+      border: 1px solid #e1e9f5;
+      min-width: 0;
+    }
+
+    .mini strong {
+      display: block;
+      margin-bottom: 0.25rem;
+      color: var(--navy);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .grid-2, .grid-3, .grid-4 {
+      display: grid;
+      gap: 1.35rem;
+    }
+
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 54px rgba(12, 28, 53, 0.16);
+    }
+
+    .parallax {
+      will-change: transform;
+      transition: transform 0.12s linear;
+    }
+
+    .icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: #edf3ff;
+      color: var(--navy);
+      font-size: 1.15rem;
+      margin-bottom: 1rem;
+      border: 1px solid #d8e4fb;
+    }
+
+    .service-price {
+      margin-top: 0.95rem;
+      color: var(--blue);
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .payment-banner {
+      background: linear-gradient(135deg, #163356, #244a79);
+      color: #fff;
+      border-radius: 28px;
+      padding: 1.5rem;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 1.2rem;
+      align-items: center;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .payment-box {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 22px;
+      padding: 1.2rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .pay-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.09);
+      color: rgba(255,255,255,0.82);
+    }
+
+    .pay-row:last-child { border-bottom: none; }
+
+    .feature-list {
+      display: grid;
+      gap: 0.75rem;
+      padding: 0;
+      margin: 1.1rem 0 0;
+      list-style: none;
+    }
+
+    .feature-list li {
+      display: flex;
+      gap: 0.7rem;
+      align-items: start;
+      color: var(--muted);
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: var(--orange);
+      margin-top: 0.42rem;
+      flex-shrink: 0;
+    }
+
+    .review {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .review::after {
+      content: "";
+      position: absolute;
+      inset: auto -40px -40px auto;
+      width: 120px;
+      height: 120px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(40,120,255,0.09), transparent 70%);
+    }
+
+    .stars {
+      color: var(--orange);
+      letter-spacing: 0.18em;
+      font-size: 0.9rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.35rem;
+    }
+
+    .hours-list {
+      display: grid;
+      gap: 0.7rem;
+      margin-top: 1rem;
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    .map-placeholder {
+      height: 220px;
+      border-radius: 20px;
+      background:
+        linear-gradient(135deg, rgba(40,120,255,0.12), rgba(255,139,56,0.08)),
+        repeating-linear-gradient(
+          45deg,
+          #f3f7fe,
+          #f3f7fe 12px,
+          #edf3fb 12px,
+          #edf3fb 24px
+        );
+      border: 1px solid #dce6f3;
+      display: grid;
+      place-items: center;
+      color: var(--navy);
+      font-weight: 700;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .footer {
+      padding: 2rem 0 3rem;
+      border-top: 1px solid rgba(22, 51, 86, 0.08);
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .grid-4,
+      .grid-3,
+      .grid-2,
+      .contact-wrap,
+      .payment-banner {
+        grid-template-columns: 1fr;
+      }
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .nav-links { display: none; }
+      .photo-card { min-height: 320px; }
+    }
+
+    @media (max-width: 640px) {
+      .section { padding: 68px 0; }
+      nav {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0.9rem 0;
+      }
+      .button { width: 100%; }
+      .quick-grid { grid-template-columns: 1fr; }
+      .hero { padding: 28px 0 24px; }
+      .hero-shell { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <div class="container">
+      <nav>
+        <a class="brand" href="#top">
+          <span class="brand-mark">BA</span>
+          <span>BlueLine Auto Care</span>
+        </a>
+        <div class="nav-links">
+          <a href="#services">Services</a>
+          <a href="#payments">Payments</a>
+          <a href="#reviews">Reviews</a>
+          <a href="#contact">Contact</a>
+        </div>
+        <a class="button button-primary" href="#contact">Schedule Service</a>
+      </nav>
+    </div>
+  </div>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-shell">
+        <div class="hero-grid">
+          <div class="hero-copy reveal parallax" data-speed="0.12">
+            <span class="eyebrow">Mechanic shop demo</span>
+            <h1>Honest repairs. Fast service. A shop customers trust.</h1>
+            <p>
+              BlueLine Auto Care is a mechanic shop website demo designed to feel established, dependable, and easy to use.
+              It shows how an auto business can present services, reviews, scheduling, and even payment options in a clean way.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#contact">Book an Appointment</a>
+              <a class="button button-secondary" href="#payments">View Payment Options</a>
+            </div>
+            <div class="hero-badges">
+              <span class="badge">Same-day diagnostics</span>
+              <span class="badge">Financing / payments available</span>
+              <span class="badge">Your Location</span>
+            </div>
+          </div>
+
+          <div class="hero-side reveal parallax" data-speed="0.2">
+            <div class="photo-card">
+              <div class="photo-overlay">
+                <strong style="display:block;font-size:1.1rem;margin-bottom:0.25rem;">ASE-style quality feel</strong>
+                <span style="opacity:0.86;">Built to make a repair shop look modern and credible online.</span>
+              </div>
+            </div>
+            <div class="quick-card">
+              <div class="quick-top">
+                <div>
+                  <strong style="display:block;color:var(--navy);">Quick Info</strong>
+                  <span style="color:var(--muted);">What customers need fast</span>
+                </div>
+                <span class="quick-pill">Open Today</span>
+              </div>
+              <div class="quick-grid">
+                <div class="mini">
+                  <strong>Call</strong>
+                  <span style="color:var(--muted);">(555) 014-8921</span>
+                </div>
+                <div class="mini">
+                  <strong>Location</strong>
+                  <span style="color:var(--muted);">Your Location</span>
+                </div>
+                <div class="mini">
+                  <strong>Hours</strong>
+                  <span style="color:var(--muted);">Mon–Sat</span>
+                </div>
+                <div class="mini">
+                  <strong>Payments</strong>
+                  <span style="color:var(--muted);">Card / finance</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Services</span>
+            <h2>Built around what drivers actually search for.</h2>
+          </div>
+          <p class="lead">Mechanic sites work best when they clearly explain services, build trust fast, and make it easy to call or schedule.</p>
+        </div>
+        <div class="grid-4">
+          <article class="card reveal parallax" data-speed="0.06">
+            <div class="icon">🔧</div>
+            <h3>Brake Service</h3>
+            <p style="color:var(--muted);">Pads, rotors, inspections, and complete brake system service.</p>
+            <div class="service-price">Starting at $129</div>
+          </article>
+          <article class="card reveal parallax" data-speed="0.08">
+            <div class="icon">🛞</div>
+            <h3>Tire & Alignment</h3>
+            <p style="color:var(--muted);">New tires, balancing, rotations, and alignment checks.</p>
+            <div class="service-price">Starting at $79</div>
+          </article>
+          <article class="card reveal parallax" data-speed="0.1">
+            <div class="icon">⚙️</div>
+            <h3>Engine Diagnostics</h3>
+            <p style="color:var(--muted);">Check-engine-light scans and detailed repair recommendations.</p>
+            <div class="service-price">Starting at $95</div>
+          </article>
+          <article class="card reveal parallax" data-speed="0.12">
+            <div class="icon">🛢️</div>
+            <h3>Oil Change</h3>
+            <p style="color:var(--muted);">Routine maintenance to keep vehicles running clean and smooth.</p>
+            <div class="service-price">Starting at $49</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="payments">
+      <div class="container">
+        <div class="payment-banner reveal parallax" data-speed="0.1">
+          <div>
+            <span class="eyebrow" style="background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.16);color:#fff;">Payments & financing</span>
+            <h2 style="color:#fff;margin-top:1rem;">Yes — a client site can show payment options too.</h2>
+            <p class="lead" style="color:rgba(255,255,255,0.82);max-width:650px;">
+              If a business wants this, you can absolutely add a payment section, deposit button, invoice link, or financing info.
+              For a real client, this area could connect to Stripe, a finance provider, or a simple pay-now checkout link.
+            </p>
+            <ul class="feature-list">
+              <li><span class="dot"></span><span>Accept service deposits before appointments</span></li>
+              <li><span class="dot"></span><span>Let customers pay invoices online</span></li>
+              <li><span class="dot"></span><span>Promote financing or split-payment options</span></li>
+            </ul>
+          </div>
+          <div class="payment-box">
+            <strong style="display:block;font-size:1.15rem;margin-bottom:0.7rem;">Sample payment panel</strong>
+            <div class="pay-row"><span>Brake deposit</span><strong>$50</strong></div>
+            <div class="pay-row"><span>Diagnostics deposit</span><strong>$35</strong></div>
+            <div class="pay-row"><span>Invoice payment</span><strong>Custom</strong></div>
+            <div class="pay-row"><span>Accepted methods</span><strong>Visa / MC / AmEx</strong></div>
+            <a class="button button-primary" href="#contact" style="width:100%;margin-top:1rem;">Pay Online</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Reviews</span>
+            <h2>Trust is the difference for local service shops.</h2>
+          </div>
+          <p class="lead">These sections matter because customers are usually comparing multiple shops before deciding where to go.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card review reveal">
+            <div class="stars">★★★★★</div>
+            <p style="color:var(--muted);">Straightforward pricing, fast turnaround, and they explained everything before starting the repair. Exactly what you want in a shop.</p>
+            <strong style="color:var(--navy);">Rachel M.</strong>
+          </article>
+          <article class="card review reveal">
+            <div class="stars">★★★★★</div>
+            <p style="color:var(--muted);">I needed brakes and they had me back on the road the same day. The website made it easy to call and schedule.</p>
+            <strong style="color:var(--navy);">Kevin T.</strong>
+          </article>
+          <article class="card review reveal">
+            <div class="stars">★★★★★</div>
+            <p style="color:var(--muted);">Professional, clean shop, and the financing option helped a lot. This kind of section can really help close hesitant customers.</p>
+            <strong style="color:var(--navy);">Jordan S.</strong>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container contact-wrap">
+        <div class="card reveal">
+          <span class="eyebrow">Contact</span>
+          <h2>Everything a driver needs at a glance.</h2>
+          <p class="lead">This is the kind of contact block that works well for a real mechanic client: location, hours, phone, and a direct next step.</p>
+          <div style="display:grid;gap:1rem;margin-top:1.35rem;">
+            <div>
+              <strong style="display:block;margin-bottom:0.25rem;color:var(--navy);">Phone</strong>
+              <span style="color:var(--muted);">(555) 014-8921</span>
+            </div>
+            <div>
+              <strong style="display:block;margin-bottom:0.25rem;color:var(--navy);">Address</strong>
+              <span style="color:var(--muted);">425 Industry Drive, Your Location 40505</span>
+            </div>
+            <div>
+              <strong style="display:block;margin-bottom:0.25rem;color:var(--navy);">Email</strong>
+              <span style="color:var(--muted);">service@bluelineauto.com</span>
+            </div>
+            <div style="display:flex;gap:0.8rem;flex-wrap:wrap;margin-top:0.3rem;">
+              <a class="button button-primary" href="tel:18595550194">Call Now</a>
+              <a class="button button-secondary" href="#payments">View Payment Options</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <span class="eyebrow">Hours & map</span>
+          <h3 style="font-size:1.7rem;margin-top:1rem;">Shop Hours</h3>
+          <div class="hours-list">
+            <div class="hours-row"><span>Monday</span><span>8:00 AM – 6:00 PM</span></div>
+            <div class="hours-row"><span>Tuesday</span><span>8:00 AM – 6:00 PM</span></div>
+            <div class="hours-row"><span>Wednesday</span><span>8:00 AM – 6:00 PM</span></div>
+            <div class="hours-row"><span>Thursday</span><span>8:00 AM – 6:00 PM</span></div>
+            <div class="hours-row"><span>Friday</span><span>8:00 AM – 6:00 PM</span></div>
+            <div class="hours-row"><span>Saturday</span><span>9:00 AM – 2:00 PM</span></div>
+            <div class="hours-row" style="border-bottom:none;"><span>Sunday</span><span>Closed</span></div>
+          </div>
+          <div class="map-placeholder" style="margin-top:1.25rem;">
+            Replace with a real map embed or scheduling widget for a live client site.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="display:block;color:var(--navy);margin-bottom:0.35rem;">BlueLine Auto Care</strong>
+        <span>Mechanic shop website demo for Your Site.</span>
+      </div>
+      <div>© <span id="year"></span> BlueLine Auto Care</div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+
+    const parallaxEls = document.querySelectorAll('.parallax');
+    const handleParallax = () => {
+      const scrollY = window.scrollY;
+      parallaxEls.forEach((el) => {
+        const speed = parseFloat(el.dataset.speed || '0.08');
+        el.style.transform = `translateY(${scrollY * speed * -0.18}px)`;
+      });
+    };
+
+    window.addEventListener('scroll', handleParallax, { passive: true });
+    handleParallax();
+  </script>
+</body>
+</html>
